@@ -1,0 +1,10 @@
+--- cutter-1.04/cutter.c.orig	2015-01-08 19:05:30.000000000 +0100
++++ cutter-1.04/cutter.c	2026-12-13 14:23:54.089658448 +0100
+@@ -54,6 +54,7 @@
+ #include <arpa/inet.h>
+ #include <net/if.h>
+ #include <errno.h>
++#include <time.h>
+ 
+ #define ETHHDR	 sizeof(struct ethhdr)
+ #define TCPHDR	 sizeof(struct tcphdr)

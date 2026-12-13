@@ -1,0 +1,11 @@
+--- cutter-1.03/cutter.c.orig	2005-04-30 09:01:03.000000000 +0200
++++ cutter-1.03/cutter.c	2026-12-13 14:26:45.285397667 +0100
+@@ -118,7 +118,7 @@ int getnexthop(in_addr_t ip, char *intf,
+ 		dest_ip = gateway_ip = flags = refcnt = use
+ 			= metric = mask = mtu = window = irtt = -1;
+ 
+-		if (sscanf(buff, "%s %8lx %8lx %4x %d %d %d %8lx %d %d %d",
++		if (sscanf(buff, "%s %8x %8x %4x %d %d %d %8x %d %d %d",
+ 			iface, &dest_ip, &gateway_ip, &flags, &refcnt,
+ 			&use, &metric, &mask, &mtu, &window, &irtt
+ 		) == 11) {

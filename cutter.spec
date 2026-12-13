@@ -1,13 +1,19 @@
 Summary:	Aborts TCP/IP connections
 Summary(pl.UTF-8):	Przerywanie połączeń TCP/IP
 Name:		cutter
-Version:	1.03
+Version:	1.04
 Release:	1
-License:	GPL v2+
+License:	GPL v2
 Group:		Applications/Networking
-Source0:	http://www.lowth.com/cutter/software/%{name}-%{version}.tgz
-# Source0-md5:	50093db9b64277643969ee75b83ebbd1
-URL:		http://www.lowth.com/cutter
+# 404
+#Source0:	http://www.lowth.com/cutter/software/%{name}-%{version}.tgz
+Source0:	https://distfiles.alpinelinux.org/distfiles/v3.25/%{name}-%{version}.tgz
+# Source0-md5:	0efbf3c62ab0bdba39b083ad023914de
+Patch0:		%{name}-includes.patch
+Patch1:		%{name}-format.patch
+# defunct now
+#URL:		http://www.lowth.com/cutter
+#URL:		http://www.digitage.co.uk/cutter
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -23,9 +29,11 @@ router, na którym został on uruchomiony.
 
 %prep
 %setup -q
+%patch -P0 -p1
+%patch -P1 -p1
 
 %build
-%{__cc} %{optflags} -o cutter cutter.c
+%{__cc} %{rpmldflags} %{rpmcflags} %{rpmcppflags} -o cutter cutter.c
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -37,4 +45,4 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc README
-%attr(755,root,root) %{_sbindir}/%{name}
+%attr(755,root,root) %{_sbindir}/cutter
